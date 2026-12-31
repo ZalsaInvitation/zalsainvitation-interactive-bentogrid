@@ -438,7 +438,7 @@
                 </div>
             </div>
 
-            <div id="gallery-grid" class="reveal grid grid-cols-2 md:grid-cols-4 gap-3.5"></div>
+            <div id="gallery-grid" class="reveal grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
         </section>
 
         <!-- ============================================================= -->
@@ -983,9 +983,9 @@
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/3.webp', cat: 'Pre-Wedding', cap: 'Cahaya senja yang lembut' },
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/4.webp', cat: 'Candid', cap: 'Berjalan bersama' },
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/5.webp', cat: 'Candid', cap: 'Tawa sederhana' },
-                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/7.webp', cat: 'Pre-Wedding', cap: 'Genggaman penuh doa' },
-                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/8.webp', cat: 'Pre-Wedding', cap: 'Menanti hari bahagia' },
-                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/countdown.webp', cat: 'Detail', cap: 'Detail hari istimewa' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/countdown.webp', cat: 'Pre-Wedding', cap: 'Genggaman penuh doa' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/7.webp', cat: 'Pre-Wedding', cap: 'Menanti hari bahagia' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/8.webp', cat: 'Detail', cap: 'Detail hari istimewa' },
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/cover.webp', cat: 'Detail', cap: 'Suasana taman hijau' },
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/pria.webp', cat: 'Detail', cap: 'Meja jamuan hangat' },
                 { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/wanita.webp', cat: 'Candid', cap: 'Sudut favorit kami' }
@@ -1004,9 +1004,8 @@
                 filteredPhotos.forEach((p, idx) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    // Landscape untuk foto index 0 dan 5 hanya di filter "Semua" dan di desktop
                     const isWide = currentFilter === 'Semua' && (idx === 0 || idx === 5);
-                    btn.className = `bento-card bento-clickable rounded-2xl bg-white p-1.5 overflow-hidden cursor-pointer ${isWide ? 'sm:col-span-2 aspect-[16/10]' : 'aspect-square'}`;
+                    btn.className = `bento-card bento-clickable rounded-2xl bg-white p-1.5 overflow-hidden cursor-pointer ${isWide ? 'col-span-2 aspect-[16/10]' : 'aspect-square'}`;
                     btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500" onerror="handleImgFallback(this, '${p.cat}')"></div>`;
                     btn.addEventListener('click', () => openLightbox(idx));
                     galleryGrid.appendChild(btn);
