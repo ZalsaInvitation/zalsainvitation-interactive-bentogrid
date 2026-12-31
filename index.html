@@ -120,7 +120,7 @@
             <!-- Top Photo Bento Card (Dominan & Bersih) -->
             <div class="flex-1 min-h-0 rounded-[28px] overflow-hidden relative shadow-sm bg-neutral-200 border border-black/5">
                 <img
-                    src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85"
+                    src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/cover.webp"
                     alt="Pre-wedding Yoga dan Nadia"
                     class="w-full h-full object-cover object-top ken-burns"
                     onerror="handleImgFallback(this, 'Yoga & Nadia')"
@@ -188,9 +188,10 @@
                     <div class="bento-card rounded-3xl bg-white p-3 flex flex-col">
                         <div class="w-full h-[380px] sm:h-[420px] rounded-t-full rounded-b-2xl overflow-hidden bg-neutral-200">
                             <img
-                                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+                                src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/countdown.webp"
                                 alt="Potret Yoga dan Nadia"
                                 class="w-full h-full object-cover object-top"
+                                loading="lazy"
                                 onerror="handleImgFallback(this, '18.07.2027')"
                             >
                         </div>
@@ -264,9 +265,10 @@
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                         <div class="w-28 h-32 rounded-2xl overflow-hidden bg-neutral-200 shrink-0 border border-black/5">
                             <img
-                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85"
+                                src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/pria.webp"
                                 alt="Yoga Pratama"
                                 class="w-full h-full object-cover object-top"
+                                loading="lazy"
                                 onerror="handleImgFallback(this, 'Yoga')"
                             >
                         </div>
@@ -298,9 +300,10 @@
                     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
                         <div class="w-28 h-32 rounded-2xl overflow-hidden bg-neutral-200 shrink-0 border border-black/5">
                             <img
-                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=85"
+                                src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/wanita.webp"
                                 alt="Nadia Larasati"
                                 class="w-full h-full object-cover object-top"
+                                loading="lazy"
                                 onerror="handleImgFallback(this, 'Nadia')"
                             >
                         </div>
@@ -632,7 +635,7 @@
                     <!-- Logo -->
                     <div class="mb-2 flex justify-center" style="animation: floatSlow 3s ease-in-out infinite;">
                         <img 
-                            src="images/logo footer.webp" 
+                            src="https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/logo%20footer.webp" 
                             alt="Zalsa Invitation Logo" 
                             class="h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-500"
                             loading="lazy"
@@ -756,6 +759,32 @@
         <span id="toast-msg">Berhasil disalin!</span>
     </div>
 
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD--m5L5EryIw2o-UVIakzGbgAKSMjgGNY",
+            authDomain: "zalsainvitation-bentogrid.firebaseapp.com",
+            databaseURL: "https://zalsainvitation-bentogrid-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "zalsainvitation-bentogrid",
+            storageBucket: "zalsainvitation-bentogrid.firebasestorage.app",
+            messagingSenderId: "337965824473",
+            appId: "1:337965824473:web:abb8d03abab7dac55901c8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        window.firebaseDB = database;
+        window.firebaseRef = ref;
+        window.firebasePush = push;
+        window.firebaseOnValue = onValue;
+        window.firebaseQuery = query;
+        window.firebaseOrderByChild = orderByChild;
+        window.firebaseLimitToLast = limitToLast;
+    </script>
+
     <script>
         /* Fallback SVG jika foto gagal dimuat */
         function handleImgFallback(img, label) {
@@ -790,41 +819,16 @@
                 }
             } catch (e) {}
 
-            /* 2. Musik Ambient Romantis (Pure Web Audio API) */
-            let audioCtx = null;
-            let musicTimer = null;
+            /* 2. Background Music dari File Audio */
+            let bgMusic = null;
             let isPlaying = false;
-            let chordIndex = 0;
 
-            const chords = [
-                [261.63, 329.63, 392.00, 493.88], // Cmaj7
-                [220.00, 261.63, 329.63, 392.00], // Am7
-                [174.61, 220.00, 261.63, 329.63], // Fmaj7
-                [196.00, 246.94, 293.66, 392.00]  // G6
-            ];
-
-            function playWarmArpeggio(notes) {
-                try {
-                    if (!audioCtx) return;
-                    const now = audioCtx.currentTime;
-                    notes.forEach((freq, i) => {
-                        const osc = audioCtx.createOscillator();
-                        const gain = audioCtx.createGain();
-                        const filter = audioCtx.createBiquadFilter();
-                        osc.type = 'sine';
-                        osc.frequency.setValueAtTime(freq, now + i * 0.28);
-                        filter.type = 'lowpass';
-                        filter.frequency.setValueAtTime(950, now);
-                        gain.gain.setValueAtTime(0.0001, now + i * 0.28);
-                        gain.gain.exponentialRampToValueAtTime(0.032, now + i * 0.28 + 0.12);
-                        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.28 + 2.4);
-                        osc.connect(filter);
-                        filter.connect(gain);
-                        gain.connect(audioCtx.destination);
-                        osc.start(now + i * 0.28);
-                        osc.stop(now + i * 0.28 + 2.5);
-                    });
-                } catch (e) {}
+            function initMusic() {
+                if (!bgMusic) {
+                    bgMusic = new Audio('https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/audio/Bruno%20Mars%20-%20Marry%20You.mp3');
+                    bgMusic.loop = true;
+                    bgMusic.volume = 0.3;
+                }
             }
 
             function syncMusicUI(playing) {
@@ -834,30 +838,26 @@
 
             function startMusic() {
                 try {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return;
-                    if (!audioCtx) audioCtx = new AudioCtx();
-                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    initMusic();
                     if (!isPlaying) {
-                        isPlaying = true;
-                        playWarmArpeggio(chords[chordIndex % chords.length]);
-                        chordIndex++;
-                        musicTimer = setInterval(() => {
-                            playWarmArpeggio(chords[chordIndex % chords.length]);
-                            chordIndex++;
-                        }, 3000);
-                        syncMusicUI(true);
+                        bgMusic.play().then(() => {
+                            isPlaying = true;
+                            syncMusicUI(true);
+                        }).catch(err => {
+                            console.warn('Audio gagal diputar:', err);
+                        });
                     }
-                } catch (e) {}
+                } catch (e) {
+                    console.warn('Musik error:', e);
+                }
             }
 
             function stopMusic() {
-                isPlaying = false;
-                if (musicTimer) {
-                    clearInterval(musicTimer);
-                    musicTimer = null;
+                if (bgMusic && isPlaying) {
+                    bgMusic.pause();
+                    isPlaying = false;
+                    syncMusicUI(false);
                 }
-                syncMusicUI(false);
             }
 
             document.getElementById('dock-music-btn').addEventListener('click', () => {
@@ -979,16 +979,16 @@
 
             /* 7. Galeri 10 Foto + Filter + Lightbox */
             const photos = [
-                { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Senyum hangat di pagi hari' },
-                { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Cahaya senja yang lembut' },
-                { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Berjalan bersama' },
-                { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Tawa sederhana' },
-                { src: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Genggaman penuh doa' },
-                { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Menanti hari bahagia' },
-                { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Detail hari istimewa' },
-                { src: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Suasana taman hijau' },
-                { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Meja jamuan hangat' },
-                { src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Sudut favorit kami' }
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/2.webp', cat: 'Pre-Wedding', cap: 'Senyum hangat di pagi hari' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/3.webp', cat: 'Pre-Wedding', cap: 'Cahaya senja yang lembut' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/4.webp', cat: 'Candid', cap: 'Berjalan bersama' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/5.webp', cat: 'Candid', cap: 'Tawa sederhana' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/7.webp', cat: 'Pre-Wedding', cap: 'Genggaman penuh doa' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/8.webp', cat: 'Pre-Wedding', cap: 'Menanti hari bahagia' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/countdown.webp', cat: 'Detail', cap: 'Detail hari istimewa' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/cover.webp', cat: 'Detail', cap: 'Suasana taman hijau' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/pria.webp', cat: 'Detail', cap: 'Meja jamuan hangat' },
+                { src: 'https://cdn.jsdelivr.net/gh/Zalsainvitation/zalsainvitation-interactive-bentogrid@main/images/wanita.webp', cat: 'Candid', cap: 'Sudut favorit kami' }
             ];
 
             let currentFilter = 'Semua';
@@ -1089,14 +1089,7 @@
                 document.body.removeChild(ta);
             };
 
-            /* 9. RSVP & Buku Tamu (localStorage) + Confetti */
-            const STORAGE_KEY = 'bento_rsvp_yoga_nadia_v2';
-            const seedWishes = [
-                { name: 'Rina & Farhan', status: 'Hadir', count: '2', message: 'Selamat menempuh hidup baru Yoga & Nadia! Semoga selalu sakinah, mawaddah, warahmah.', time: '2 jam lalu' },
-                { name: 'Bagas Aditya', status: 'Hadir', count: '1', message: 'Lancar sampai hari H ya kalian berdua. InsyaAllah hadir di Glasshouse Pavilion.', time: '5 jam lalu' },
-                { name: 'Citra Dewi', status: 'Tidak Hadir', count: '0', message: 'Mohon maaf belum bisa hadir langsung. Doa terbaik selalu untuk Yoga & Nadia!', time: 'Kemarin' }
-            ];
-
+            /* 9. RSVP & Buku Tamu (Firebase Realtime Database) + Confetti */
             let selectedStatus = 'Hadir';
             const guestCountWrap = document.getElementById('guest-count-wrap');
 
@@ -1111,29 +1104,39 @@
                 });
             });
 
-            function getWishes() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (raw) {
-                        const parsed = JSON.parse(raw);
-                        if (Array.isArray(parsed) && parsed.length) return parsed;
-                    }
-                } catch (e) {}
-                return seedWishes;
-            }
-
             function escapeHtml(s) {
                 return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
             }
 
-            function renderWishes() {
-                const list = getWishes();
+            function getRelativeTime(timestamp) {
+                const now = Date.now();
+                const diff = now - timestamp;
+                const minutes = Math.floor(diff / 60000);
+                const hours = Math.floor(diff / 3600000);
+                const days = Math.floor(diff / 86400000);
+                
+                if (minutes < 1) return 'Baru saja';
+                if (minutes < 60) return `${minutes} menit lalu`;
+                if (hours < 24) return `${hours} jam lalu`;
+                if (days === 1) return 'Kemarin';
+                return `${days} hari lalu`;
+            }
+
+            function renderWishes(wishesData) {
                 const container = document.getElementById('wishes-list');
                 container.innerHTML = '';
 
                 let hadir = 0;
                 let tidak = 0;
-                list.forEach(w => {
+
+                // Convert Firebase object to array and sort by timestamp
+                const wishesArray = [];
+                for (let key in wishesData) {
+                    wishesArray.push({ id: key, ...wishesData[key] });
+                }
+                wishesArray.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                wishesArray.forEach(w => {
                     if (w.status === 'Hadir') hadir++;
                     else tidak++;
 
@@ -1141,16 +1144,18 @@
                         ? 'bg-sage-tint text-sage-ink'
                         : 'bg-canvas text-charcoal/65';
 
+                    const timeText = w.timestamp ? getRelativeTime(w.timestamp) : 'Baru saja';
+
                     const card = document.createElement('div');
                     card.className = 'bento-card rounded-3xl bg-white p-5';
                     card.innerHTML = `
                         <div class="flex items-start justify-between gap-2 mb-1.5">
                             <div>
                                 <h4 class="font-bold text-sm text-charcoal">${escapeHtml(w.name)}</h4>
-                                <p class="text-[10.5px] text-charcoal/45">${escapeHtml(w.time || 'Baru saja')}</p>
+                                <p class="text-[10.5px] text-charcoal/45">${escapeHtml(timeText)}</p>
                             </div>
                             <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${badge} shrink-0">
-                                ${escapeHtml(w.status)}${w.status === 'Hadir' ? ` (${escapeHtml(w.count)})` : ''}
+                                ${escapeHtml(w.status)}${w.status === 'Hadir' ? ` (${escapeHtml(w.guestCount || w.count || '1')})` : ''}
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mt-1">${escapeHtml(w.message)}</p>
@@ -1160,8 +1165,34 @@
 
                 document.getElementById('stat-hadir').textContent = hadir;
                 document.getElementById('stat-tidak').textContent = tidak;
-                document.getElementById('stat-total').textContent = list.length;
+                document.getElementById('stat-total').textContent = wishesArray.length;
             }
+
+            // Listen to Firebase data changes
+            function initFirebaseListener() {
+                if (!window.firebaseDB) {
+                    setTimeout(initFirebaseListener, 500);
+                    return;
+                }
+
+                const rsvpRef = window.firebaseRef(window.firebaseDB, 'rsvp');
+                const rsvpQuery = window.firebaseQuery(rsvpRef, window.firebaseOrderByChild('timestamp'));
+                
+                window.firebaseOnValue(rsvpQuery, (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        renderWishes(data);
+                    } else {
+                        // No data yet, show empty state
+                        document.getElementById('stat-hadir').textContent = '0';
+                        document.getElementById('stat-tidak').textContent = '0';
+                        document.getElementById('stat-total').textContent = '0';
+                    }
+                });
+            }
+
+            // Initialize Firebase listener
+            initFirebaseListener();
 
             function triggerConfetti() {
                 const canvas = document.getElementById('confetti-canvas');
@@ -1213,25 +1244,31 @@
                 const message = document.getElementById('rsvp-message').value.trim();
                 if (!name || !message) return;
 
-                const wishes = getWishes();
-                wishes.unshift({
-                    name,
-                    status: selectedStatus,
-                    count: selectedStatus === 'Hadir' ? count : '0',
-                    message,
-                    time: 'Baru saja'
-                });
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-                } catch (err) {}
+                // Save to Firebase
+                if (window.firebaseDB) {
+                    const rsvpRef = window.firebaseRef(window.firebaseDB, 'rsvp');
+                    const newRsvp = {
+                        name: name,
+                        status: selectedStatus,
+                        guestCount: selectedStatus === 'Hadir' ? count : '0',
+                        message: message,
+                        timestamp: Date.now()
+                    };
 
-                document.getElementById('rsvp-message').value = '';
-                renderWishes();
-                showToast('Terima kasih! RSVP & ucapan Anda telah tersimpan.');
-                if (selectedStatus === 'Hadir') triggerConfetti();
+                    window.firebasePush(rsvpRef, newRsvp)
+                        .then(() => {
+                            document.getElementById('rsvp-message').value = '';
+                            showToast('Terima kasih! RSVP & ucapan Anda telah tersimpan.');
+                            if (selectedStatus === 'Hadir') triggerConfetti();
+                        })
+                        .catch((error) => {
+                            console.error('Error saving RSVP:', error);
+                            showToast('Maaf, terjadi kesalahan. Silakan coba lagi.');
+                        });
+                } else {
+                    showToast('Koneksi Firebase belum siap. Silakan coba lagi.');
+                }
             });
-
-            renderWishes();
             initIcons();
 
             /* 10. Scroll Reveal & Active Bottom Dock */
