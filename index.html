@@ -1009,8 +1009,10 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     const isWide = currentFilter === 'Semua' && (idx === 0 || idx === 5);
+                    // Untuk foto landscape gunakan object-position yang lebih tinggi agar wajah tidak terpotong
+                    const objectPos = isWide ? 'center 35%' : 'center';
                     btn.className = `bento-card bento-clickable rounded-2xl bg-white p-1.5 overflow-hidden cursor-pointer ${isWide ? 'col-span-2 aspect-[16/10]' : 'aspect-square'}`;
-                    btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position: center;" onerror="handleImgFallback(this, '${p.cat}')"></div>`;
+                    btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position: ${objectPos};" onerror="handleImgFallback(this, '${p.cat}')"></div>`;
                     btn.addEventListener('click', () => openLightbox(idx));
                     galleryGrid.appendChild(btn);
                 });
