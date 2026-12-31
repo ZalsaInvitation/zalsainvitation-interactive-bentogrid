@@ -66,6 +66,8 @@
         /* Transisi Cover Screen */
         #cover-screen {
             transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+            touch-action: none;
+            overscroll-behavior: contain;
         }
         #cover-screen.is-closed {
             transform: translateY(-100%);
@@ -104,9 +106,15 @@
         html, body {
             overflow-x: hidden;
         }
+        
+        /* Prevent scroll saat cover screen aktif */
+        body.cover-active {
+            overflow: hidden;
+            height: 100vh;
+        }
     </style>
 </head>
-<body class="bg-canvas text-charcoal font-sans antialiased overflow-hidden selection:bg-sage/30">
+<body class="bg-canvas text-charcoal font-sans antialiased overflow-hidden selection:bg-sage/30 cover-active">
 
     <!-- Canvas Confetti untuk RSVP Hadir -->
     <canvas id="confetti-canvas" class="fixed inset-0 z-[80] pointer-events-none w-full h-full"></canvas>
@@ -876,6 +884,7 @@
             document.getElementById('open-invitation-btn').addEventListener('click', () => {
                 coverScreen.classList.add('is-closed');
                 document.body.classList.remove('overflow-hidden');
+                document.body.classList.remove('cover-active');
                 bottomDock.classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'auto' });
                 startMusic();
@@ -884,6 +893,7 @@
             document.getElementById('dock-cover-btn').addEventListener('click', () => {
                 coverScreen.classList.remove('is-closed');
                 document.body.classList.add('overflow-hidden');
+                document.body.classList.add('cover-active');
                 bottomDock.classList.add('hidden');
             });
 
