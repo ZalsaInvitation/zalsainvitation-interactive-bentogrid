@@ -103,6 +103,25 @@
             50% { transform: translateY(-8px); }
         }
 
+        /* Animasi untuk tombol Buka Undangan */
+        @keyframes coverSlideUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        #cover-screen.closing {
+            animation: coverSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        main.revealing {
+            animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+        }
+
         html, body {
             overflow-x: hidden;
         }
@@ -132,7 +151,6 @@
                     alt="Pre-wedding Yoga dan Nadia"
                     class="w-full h-full object-cover ken-burns"
                     style="object-position: center;"
-                    onerror="handleImgFallback(this, 'Yoga & Nadia')"
                 >
                 <!-- Pill Badge Minimalis di Pojok Kiri Atas -->
                 <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white/60 shadow-sm">
@@ -202,7 +220,6 @@
                                 class="w-full h-full object-cover"
                                 style="object-position: center;"
                                 loading="lazy"
-                                onerror="handleImgFallback(this, '18.07.2027')"
                             >
                         </div>
                         <div class="pt-3 pb-1 text-center">
@@ -280,7 +297,6 @@
                                 class="w-full h-full object-cover"
                                 style="object-position: center;"
                                 loading="lazy"
-                                onerror="handleImgFallback(this, 'Yoga')"
                             >
                         </div>
                         <div>
@@ -316,7 +332,6 @@
                                 class="w-full h-full object-cover"
                                 style="object-position: center;"
                                 loading="lazy"
-                                onerror="handleImgFallback(this, 'Nadia')"
                             >
                         </div>
                         <div>
@@ -651,7 +666,6 @@
                             alt="Zalsa Invitation Logo" 
                             class="h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-500"
                             loading="lazy"
-                            onerror="this.style.display='none'"
                         >
                     </div>
 
@@ -739,6 +753,9 @@
         <button type="button" id="dock-music-btn" aria-label="Putar atau jeda musik" class="w-8 h-8 rounded-full bg-canvas hover:bg-sage-tint text-charcoal flex items-center justify-center transition-colors cursor-pointer shrink-0">
             <i id="dock-music-icon" data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
         </button>
+        <button type="button" id="dock-autoscroll-btn" aria-label="Toggle autoscroll" class="w-8 h-8 rounded-full bg-canvas hover:bg-sage-tint text-charcoal flex items-center justify-center transition-colors cursor-pointer shrink-0">
+            <i id="dock-autoscroll-icon" data-lucide="move-down" class="w-3.5 h-3.5"></i>
+        </button>
     </nav>
 
     <!-- ================================================================= -->
@@ -798,14 +815,6 @@
     </script>
 
     <script>
-        /* Fallback SVG jika foto gagal dimuat */
-        function handleImgFallback(img, label) {
-            if (img.dataset.fallbackDone) return;
-            img.dataset.fallbackDone = '1';
-            const text = encodeURIComponent(label || 'Yoga & Nadia');
-            img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23E9EEE7'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' fill='%23262624'%3E${text}%3C/text%3E%3C/svg%3E`;
-        }
-
         (function () {
             'use strict';
 
@@ -877,21 +886,109 @@
                 else startMusic();
             });
 
+            /* Auto Scroll Feature */
+            let autoScrollEnabled = false;
+            let autoScrollInterval = null;
+            let autoScrollTimeout = null;
+            let userInteracting = false;
+
+            function startAutoScroll() {
+                if (autoScrollInterval) return;
+                
+                autoScrollInterval = setInterval(() => {
+                    if (!userInteracting && autoScrollEnabled) {
+                        const currentScroll = window.pageYOffset;
+                        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                        
+                        if (currentScroll < maxScroll) {
+                            window.scrollBy({
+                                top: 1,
+                                behavior: 'smooth'
+                            });
+                        } else {
+                            // Sudah sampai bawah, scroll ke atas
+                            window.scrollTo({
+                                top: 0,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                }, 30);
+            }
+
+            function stopAutoScroll() {
+                if (autoScrollInterval) {
+                    clearInterval(autoScrollInterval);
+                    autoScrollInterval = null;
+                }
+            }
+
+            function resetAutoScrollIdle() {
+                userInteracting = true;
+                if (autoScrollTimeout) clearTimeout(autoScrollTimeout);
+                
+                autoScrollTimeout = setTimeout(() => {
+                    userInteracting = false;
+                }, 5000); // 5 detik idle
+            }
+
+            function toggleAutoScroll() {
+                autoScrollEnabled = !autoScrollEnabled;
+                const icon = document.getElementById('dock-autoscroll-icon');
+                const btn = document.getElementById('dock-autoscroll-btn');
+                
+                if (autoScrollEnabled) {
+                    btn.classList.add('bg-charcoal', 'text-white');
+                    btn.classList.remove('bg-canvas', 'text-charcoal');
+                    icon.setAttribute('data-lucide', 'pause');
+                    startAutoScroll();
+                } else {
+                    btn.classList.remove('bg-charcoal', 'text-white');
+                    btn.classList.add('bg-canvas', 'text-charcoal');
+                    icon.setAttribute('data-lucide', 'move-down');
+                    stopAutoScroll();
+                    if (autoScrollTimeout) clearTimeout(autoScrollTimeout);
+                    userInteracting = false;
+                }
+                initIcons();
+            }
+
+            // Event listeners untuk deteksi interaksi user
+            ['wheel', 'touchstart', 'touchmove', 'keydown'].forEach(event => {
+                window.addEventListener(event, () => {
+                    if (autoScrollEnabled) {
+                        resetAutoScrollIdle();
+                    }
+                }, { passive: true });
+            });
+
+            document.getElementById('dock-autoscroll-btn').addEventListener('click', toggleAutoScroll);
+
             /* 3. Buka & Buka Kembali Cover Screen */
             const coverScreen = document.getElementById('cover-screen');
             const bottomDock = document.getElementById('bottom-dock');
+            const mainContent = document.querySelector('main');
 
             document.getElementById('open-invitation-btn').addEventListener('click', () => {
-                coverScreen.classList.add('is-closed');
-                document.body.classList.remove('overflow-hidden');
-                document.body.classList.remove('cover-active');
-                bottomDock.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'auto' });
-                startMusic();
+                // Trigger animasi
+                coverScreen.classList.add('closing');
+                mainContent.classList.add('revealing');
+                
+                // Setelah animasi selesai
+                setTimeout(() => {
+                    coverScreen.classList.add('is-closed');
+                    document.body.classList.remove('overflow-hidden');
+                    document.body.classList.remove('cover-active');
+                    bottomDock.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                    startMusic();
+                }, 800);
             });
 
             document.getElementById('dock-cover-btn').addEventListener('click', () => {
                 coverScreen.classList.remove('is-closed');
+                coverScreen.classList.remove('closing');
+                mainContent.classList.remove('revealing');
                 document.body.classList.add('overflow-hidden');
                 document.body.classList.add('cover-active');
                 bottomDock.classList.add('hidden');
@@ -1022,7 +1119,7 @@
                     // Untuk foto landscape gunakan object-position yang lebih tinggi agar wajah tidak terpotong
                     const objectPos = isWide ? 'center 35%' : 'center';
                     btn.className = `bento-card bento-clickable rounded-2xl bg-white p-1.5 overflow-hidden cursor-pointer ${isWide ? 'col-span-2 aspect-[16/10]' : 'aspect-square'}`;
-                    btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position: ${objectPos};" onerror="handleImgFallback(this, '${p.cat}')"></div>`;
+                    btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" style="object-position: ${objectPos};"></div>`;
                     btn.addEventListener('click', () => openLightbox(idx));
                     galleryGrid.appendChild(btn);
                 });
