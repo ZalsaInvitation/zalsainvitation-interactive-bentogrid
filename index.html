@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga &amp; Nadia — 18 Juli 2027</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & DM Serif Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        canvas: '#F5F3EF',
+                        charcoal: '#262624',
+                        ink: '#1E1E1C',
+                        sage: '#9FB09A',
+                        'sage-ink': '#1D231C',
+                        'sage-tint': '#E9EEE7',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi Ken Burns halus pada foto cover */
+        @keyframes kenBurnsSlow {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .ken-burns {
+            animation: kenBurnsSlow 20s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Kartu Bento dengan garis tipis halus */
+        .bento-card {
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 28px -14px rgba(30, 30, 28, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .bento-clickable:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 34px -14px rgba(30, 30, 28, 0.14);
+        }
+        .bento-clickable:active {
+            transform: scale(0.985);
+        }
+
+        /* Transisi Cover Screen */
+        #cover-screen {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+        }
+        #cover-screen.is-closed {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dock navigasi aktif */
+        .dock-btn.active {
+            background-color: #262624;
+            color: #FFFFFF;
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #F5F3EF; }
+        ::-webkit-scrollbar-thumb { background: rgba(38, 38, 36, 0.2); border-radius: 9999px; }
+
+        /* Floating Animation untuk Logo Footer */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        html, body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-charcoal font-sans antialiased overflow-hidden selection:bg-sage/30">
+
+    <!-- Canvas Confetti untuk RSVP Hadir -->
+    <canvas id="confetti-canvas" class="fixed inset-0 z-[80] pointer-events-none w-full h-full"></canvas>
+
+    <!-- ================================================================= -->
+    <!-- 1. COVER SCREEN (FULL VIEWPORT, TANPA COUNTDOWN & TANPA DRESS CODE) -->
+    <!-- ================================================================= -->
+    <div id="cover-screen" class="fixed inset-0 z-50 h-[100dvh] w-full overflow-hidden bg-canvas">
+        <div class="max-w-[430px] mx-auto h-full flex flex-col justify-between p-4 sm:p-5 gap-2.5 sm:gap-3">
+
+            <!-- Top Photo Bento Card (Dominan & Bersih) -->
+            <div class="flex-1 min-h-0 rounded-[28px] overflow-hidden relative shadow-sm bg-neutral-200 border border-black/5">
+                <img
+                    src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85"
+                    alt="Pre-wedding Yoga dan Nadia"
+                    class="w-full h-full object-cover object-top ken-burns"
+                    onerror="handleImgFallback(this, 'Yoga & Nadia')"
+                >
+                <!-- Pill Badge Minimalis di Pojok Kiri Atas -->
+                <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white/60 shadow-sm">
+                    <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-charcoal">The Wedding Of</span>
+                </div>
+            </div>
+
+            <!-- Middle Row — Compact Date & Location Bento Grid -->
+            <div class="grid grid-cols-2 gap-2.5 shrink-0">
+                <!-- Left: Charcoal Date Card -->
+                <div class="h-[76px] sm:h-[84px] px-4 py-2.5 rounded-[20px] bg-charcoal text-white flex flex-col justify-center items-start border border-black/5 shadow-sm">
+                    <span class="text-2xl font-bold leading-none tracking-tight">18</span>
+                    <span class="text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase mt-1">JUL 2027</span>
+                </div>
+
+                <!-- Right: Sage Green Location Card -->
+                <div class="h-[76px] sm:h-[84px] px-4 py-2.5 rounded-[20px] bg-sage text-sage-ink flex flex-col justify-center items-start border border-black/5 shadow-sm">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-sage-ink mb-1"></i>
+                    <span class="text-xs font-semibold tracking-[0.16em] uppercase leading-none">JAKARTA</span>
+                </div>
+            </div>
+
+            <!-- Bottom Name & Guest Bento Card (Tanpa Dress Code) -->
+            <div class="rounded-[24px] bg-white border border-black/5 px-5 py-4 text-center shadow-sm shrink-0">
+                <h1 class="font-serif text-[28px] sm:text-[32px] leading-tight tracking-wide text-charcoal">
+                    YOGA &amp; NADIA
+                </h1>
+                <div class="mt-2 pt-2 border-t border-black/5">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal/50 font-medium">Kepada Yth.</p>
+                    <p id="cover-guest-name" class="text-sm font-semibold text-charcoal mt-0.5 truncate">Tamu Undangan</p>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button
+                id="open-invitation-btn"
+                type="button"
+                class="w-full py-3.5 rounded-full bg-ink hover:bg-black active:scale-[0.985] text-white text-sm font-medium tracking-wider shrink-0 shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+            >
+                <span>Buka Undangan</span>
+                <span aria-hidden="true">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- KONTEN UTAMA BENTO SECTIONS (MUNCUL SETELAH COVER)                -->
+    <!-- ================================================================= -->
+    <main class="relative z-10 w-full max-w-[920px] mx-auto px-4 sm:px-6 pb-32">
+
+        <!-- ============================================================= -->
+        <!-- SECTION 1 — COUNTDOWN (TEPAT SETELAH COVER)                   -->
+        <!-- ============================================================= -->
+        <section id="countdown-section" class="min-h-[100dvh] flex flex-col justify-center py-12 gap-4">
+            <div class="flex flex-col gap-4">
+                <span class="reveal inline-block text-[10.5px] font-semibold uppercase tracking-[0.22em] text-charcoal/55 text-center">
+                    Save The Date
+                </span>
+
+                <!-- 1. Gambar Portrait Card -->
+                <div class="reveal">
+                    <div class="bento-card rounded-3xl bg-white p-3 flex flex-col">
+                        <div class="w-full h-[380px] sm:h-[420px] rounded-t-full rounded-b-2xl overflow-hidden bg-neutral-200">
+                            <img
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+                                alt="Potret Yoga dan Nadia"
+                                class="w-full h-full object-cover object-top"
+                                onerror="handleImgFallback(this, '18.07.2027')"
+                            >
+                        </div>
+                        <div class="pt-3 pb-1 text-center">
+                            <p class="font-serif text-xl text-charcoal">Yoga &amp; Nadia</p>
+                            <p class="text-[11px] uppercase tracking-[0.18em] text-charcoal/55">18 Juli 2027</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 4 Sleek Live Countdown Tiles -->
+                <div class="reveal grid grid-cols-4 gap-2.5 sm:gap-3">
+                    <div class="bento-card rounded-3xl bg-charcoal text-white py-5 px-2 text-center">
+                        <span id="cd-days" class="block text-2xl sm:text-3xl font-bold leading-none">00</span>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-white/65 mt-2">Hari</span>
+                    </div>
+                    <div class="bento-card rounded-3xl bg-sage text-sage-ink py-5 px-2 text-center">
+                        <span id="cd-hours" class="block text-2xl sm:text-3xl font-bold leading-none">00</span>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-sage-ink/75 mt-2">Jam</span>
+                    </div>
+                    <div class="bento-card rounded-3xl bg-white text-charcoal py-5 px-2 text-center">
+                        <span id="cd-minutes" class="block text-2xl sm:text-3xl font-bold leading-none">00</span>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-charcoal/55 mt-2">Menit</span>
+                    </div>
+                    <div class="bento-card rounded-3xl bg-white text-charcoal py-5 px-2 text-center">
+                        <span id="cd-seconds" class="block text-2xl sm:text-3xl font-bold leading-none">00</span>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-charcoal/55 mt-2">Detik</span>
+                    </div>
+                </div>
+
+                <!-- 3. Tombol Simpan ke Kalender (.ics) -->
+                <button
+                    id="save-ics-btn"
+                    type="button"
+                    class="reveal bento-card bento-clickable rounded-3xl bg-white px-6 py-4 flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                    <div>
+                        <p class="text-sm font-bold text-charcoal">Simpan ke Kalender (.ics)</p>
+                        <p class="text-xs text-charcoal/55 mt-0.5">Minggu, 18 Juli 2027 • Jakarta Selatan</p>
+                    </div>
+                    <span class="w-10 h-10 rounded-full bg-charcoal text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    </span>
+                </button>
+
+                <!-- 4. Surah Al-Quran -->
+                <div class="reveal bento-card rounded-3xl bg-white p-6 sm:p-8">
+                    <h2 class="font-serif text-3xl sm:text-4xl text-charcoal leading-tight mb-3">
+                        Menuju Hari Bahagia
+                    </h2>
+                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                        &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.&rdquo;
+                    </p>
+                    <p class="text-xs font-semibold text-charcoal/55 mt-3">— QS. Ar-Rum: 21</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 2 — PROFIL MEMPELAI                                   -->
+        <!-- ============================================================= -->
+        <section id="couple-section" class="py-10 space-y-4">
+            <div class="reveal px-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">Mempelai</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Pasangan Bahagia</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Yoga Pratama -->
+                <div class="reveal bento-card rounded-3xl bg-white p-6 flex flex-col justify-between gap-5">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                        <div class="w-28 h-32 rounded-2xl overflow-hidden bg-neutral-200 shrink-0 border border-black/5">
+                            <img
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85"
+                                alt="Yoga Pratama"
+                                class="w-full h-full object-cover object-top"
+                                onerror="handleImgFallback(this, 'Yoga')"
+                            >
+                        </div>
+                        <div>
+                            <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-sage-tint text-sage-ink px-2.5 py-1 rounded-full mb-2">
+                                Mempelai Pria
+                            </span>
+                            <h3 class="font-serif text-2xl text-charcoal">Yoga Pratama</h3>
+                            <p class="text-xs text-charcoal/65 leading-relaxed mt-2">
+                                Putra dari<br>
+                                <span class="font-semibold text-charcoal">Bapak Hendra Wijaya</span><br>
+                                &amp; <span class="font-semibold text-charcoal">Ibu Ratna Sari</span>
+                            </p>
+                        </div>
+                    </div>
+                    <a
+                        href="https://instagram.com/yogapratama"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full rounded-full bg-canvas hover:bg-charcoal hover:text-white text-charcoal text-xs font-semibold py-2.5 px-4 flex items-center justify-center gap-2 transition-colors"
+                    >
+                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                        <span>@yogapratama</span>
+                    </a>
+                </div>
+
+                <!-- Nadia Larasati -->
+                <div class="reveal bento-card rounded-3xl bg-white p-6 flex flex-col justify-between gap-5">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                        <div class="w-28 h-32 rounded-2xl overflow-hidden bg-neutral-200 shrink-0 border border-black/5">
+                            <img
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=85"
+                                alt="Nadia Larasati"
+                                class="w-full h-full object-cover object-top"
+                                onerror="handleImgFallback(this, 'Nadia')"
+                            >
+                        </div>
+                        <div>
+                            <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] bg-canvas text-charcoal px-2.5 py-1 rounded-full mb-2">
+                                Mempelai Wanita
+                            </span>
+                            <h3 class="font-serif text-2xl text-charcoal">Nadia Larasati</h3>
+                            <p class="text-xs text-charcoal/65 leading-relaxed mt-2">
+                                Putri dari<br>
+                                <span class="font-semibold text-charcoal">Bapak Suryo Prabowo</span><br>
+                                &amp; <span class="font-semibold text-charcoal">Ibu Maya Kusuma</span>
+                            </p>
+                        </div>
+                    </div>
+                    <a
+                        href="https://instagram.com/nadialarasati"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full rounded-full bg-canvas hover:bg-charcoal hover:text-white text-charcoal text-xs font-semibold py-2.5 px-4 flex items-center justify-center gap-2 transition-colors"
+                    >
+                        <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                        <span>@nadialarasati</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 3 — RANGKAIAN ACARA & LOKASI (TANPA DRESS CODE)       -->
+        <!-- ============================================================= -->
+        <section id="event-section" class="py-10 space-y-4">
+            <div class="reveal px-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">Jadwal &amp; Lokasi</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Rangkaian Acara</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Akad Nikah -->
+                <div class="reveal bento-card rounded-3xl bg-charcoal text-white p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] bg-white/10 px-3 py-1 rounded-full">Sesi 01</span>
+                            <i data-lucide="sparkles" class="w-5 h-5 text-sage"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl mb-3">Akad Nikah</h3>
+                        <div class="space-y-2.5 text-sm text-white/85">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="calendar" class="w-4 h-4 text-sage shrink-0"></i>
+                                <span>Minggu, 18 Juli 2027</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-sage shrink-0"></i>
+                                <span>08.00 – 10.00 WIB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="reveal bento-card rounded-3xl bg-sage text-sage-ink p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] bg-black/10 px-3 py-1 rounded-full">Sesi 02</span>
+                            <i data-lucide="wine" class="w-5 h-5 text-sage-ink"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl mb-3">Resepsi</h3>
+                        <div class="space-y-2.5 text-sm text-sage-ink/85">
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="calendar" class="w-4 h-4 text-sage-ink shrink-0"></i>
+                                <span>Minggu, 18 Juli 2027</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-4 h-4 text-sage-ink shrink-0"></i>
+                                <span>11.00 – 14.00 WIB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue Card -->
+            <div class="reveal bento-card rounded-3xl bg-white p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sage-tint text-sage-ink flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-charcoal/50">Lokasi Acara</p>
+                        <h3 class="font-serif text-2xl text-charcoal mt-0.5">The Glasshouse Pavilion</h3>
+                        <p class="text-sm text-charcoal/65 mt-0.5">Jakarta Selatan</p>
+                    </div>
+                </div>
+                <a
+                    href="https://maps.google.com/?q=The+Glasshouse+Pavilion+Jakarta+Selatan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 rounded-full bg-ink hover:bg-black text-white text-xs font-semibold uppercase tracking-wider py-3.5 px-6 transition-colors shrink-0"
+                >
+                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                    <span>Buka Google Maps</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 4 — KISAH CINTA (INTERACTIVE BENTO TIMELINE)          -->
+        <!-- ============================================================= -->
+        <section id="story-section" class="py-10 space-y-4">
+            <div class="reveal px-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">Kisah Cinta</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Perjalanan Kami</h2>
+            </div>
+
+            <div id="story-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 5 — GALERI FOTO (10 FOTO + FILTER + LIGHTBOX)         -->
+        <!-- ============================================================= -->
+        <section id="gallery-section" class="py-10 space-y-4">
+            <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">Galeri</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Momen Bahagia</h2>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap" id="gallery-filters">
+                    <button type="button" data-filter="Semua" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all cursor-pointer">Semua</button>
+                    <button type="button" data-filter="Pre-Wedding" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-charcoal/70 border border-black/5 hover:text-charcoal transition-all cursor-pointer">Pre-Wedding</button>
+                    <button type="button" data-filter="Candid" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-charcoal/70 border border-black/5 hover:text-charcoal transition-all cursor-pointer">Candid</button>
+                    <button type="button" data-filter="Detail" class="gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-charcoal/70 border border-black/5 hover:text-charcoal transition-all cursor-pointer">Detail</button>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="reveal grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 6 — AMPLOP DIGITAL (BCA, MANDIRI, KIRIM KADO)         -->
+        <!-- ============================================================= -->
+        <section id="gift-section" class="py-10 space-y-4">
+            <div class="reveal px-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">Tanda Kasih</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Amplop Digital</h2>
+                <p class="text-xs text-charcoal/65 mt-1 max-w-lg">
+                    Doa restu Anda adalah hadiah terbaik bagi kami. Apabila berkenan memberikan tanda kasih, dapat melalui rekening atau alamat berikut.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- BCA -->
+                <div class="reveal bento-card rounded-3xl bg-white p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-extrabold text-lg text-charcoal">BCA</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider bg-canvas px-2.5 py-1 rounded-full text-charcoal/60">Transfer</span>
+                        </div>
+                        <p class="text-lg font-bold tracking-wider text-charcoal">1234 5678 90</p>
+                        <p class="text-xs text-charcoal/60 mt-1">a.n. Yoga Pratama</p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="copyText('1234567890', 'Nomor rekening BCA')"
+                        class="w-full rounded-full bg-charcoal hover:bg-black text-white text-xs font-semibold py-2.5 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Rekening</span>
+                    </button>
+                </div>
+
+                <!-- Mandiri -->
+                <div class="reveal bento-card rounded-3xl bg-white p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-extrabold text-lg text-charcoal">Mandiri</span>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider bg-canvas px-2.5 py-1 rounded-full text-charcoal/60">Transfer</span>
+                        </div>
+                        <p class="text-lg font-bold tracking-wider text-charcoal">9876 5432 10</p>
+                        <p class="text-xs text-charcoal/60 mt-1">a.n. Nadia Larasati</p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="copyText('9876543210', 'Nomor rekening Mandiri')"
+                        class="w-full rounded-full bg-charcoal hover:bg-black text-white text-xs font-semibold py-2.5 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Rekening</span>
+                    </button>
+                </div>
+
+                <!-- Kirim Kado -->
+                <div class="reveal bento-card rounded-3xl bg-sage-tint p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-extrabold text-base text-charcoal">Kirim Kado</span>
+                            <i data-lucide="gift" class="w-4 h-4 text-sage-ink"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-charcoal">Yoga &amp; Nadia</p>
+                        <p class="text-xs text-charcoal/70 leading-relaxed mt-1">
+                            Jl. Kemang Timur No. 48, Jakarta Selatan 12730
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="copyText('Yoga & Nadia, Jl. Kemang Timur No. 48, Jakarta Selatan 12730', 'Alamat kado')"
+                        class="w-full rounded-full bg-white hover:bg-charcoal hover:text-white text-charcoal text-xs font-semibold py-2.5 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                    >
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Alamat</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- SECTION 7 — RSVP & BUKU TAMU                                  -->
+        <!-- ============================================================= -->
+        <section id="rsvp-section" class="py-10 space-y-4">
+            <div class="reveal px-1">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">RSVP &amp; Ucapan</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal mt-0.5">Konfirmasi Kehadiran</h2>
+            </div>
+
+            <!-- Live Bento Stat Counters -->
+            <div class="reveal grid grid-cols-3 gap-3">
+                <div class="bento-card rounded-3xl bg-sage-tint p-4 text-center">
+                    <span id="stat-hadir" class="block text-2xl font-bold text-sage-ink">2</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-sage-ink/75 mt-1">Hadir</span>
+                </div>
+                <div class="bento-card rounded-3xl bg-white p-4 text-center">
+                    <span id="stat-tidak" class="block text-2xl font-bold text-charcoal">1</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-charcoal/55 mt-1">Tidak Hadir</span>
+                </div>
+                <div class="bento-card rounded-3xl bg-charcoal text-white p-4 text-center">
+                    <span id="stat-total" class="block text-2xl font-bold">3</span>
+                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-white/65 mt-1">Total Ucapan</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <!-- Form RSVP -->
+                <form id="rsvp-form" class="md:col-span-5 reveal bento-card rounded-3xl bg-white p-6 space-y-4">
+                    <div>
+                        <label for="rsvp-name" class="block text-[10.5px] font-semibold uppercase tracking-wider text-charcoal/60 mb-1.5">Nama Lengkap</label>
+                        <input
+                            id="rsvp-name"
+                            type="text"
+                            required
+                            placeholder="Nama Anda"
+                            class="w-full rounded-2xl bg-canvas border border-black/5 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage"
+                        >
+                    </div>
+
+                    <div>
+                        <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-charcoal/60 mb-1.5">Kehadiran</span>
+                        <div class="grid grid-cols-2 gap-2" id="attendance-pills">
+                            <button type="button" data-status="Hadir" class="att-pill py-2.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all cursor-pointer">Hadir</button>
+                            <button type="button" data-status="Tidak Hadir" class="att-pill py-2.5 rounded-full text-xs font-semibold bg-canvas text-charcoal/70 hover:text-charcoal transition-all cursor-pointer">Tidak Hadir</button>
+                        </div>
+                    </div>
+
+                    <div id="guest-count-wrap">
+                        <label for="rsvp-count" class="block text-[10.5px] font-semibold uppercase tracking-wider text-charcoal/60 mb-1.5">Jumlah Tamu</label>
+                        <select
+                            id="rsvp-count"
+                            class="w-full rounded-2xl bg-canvas border border-black/5 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage"
+                        >
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                            <option value="3">3 Orang</option>
+                            <option value="4">4 Orang</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-message" class="block text-[10.5px] font-semibold uppercase tracking-wider text-charcoal/60 mb-1.5">Ucapan &amp; Doa</label>
+                        <textarea
+                            id="rsvp-message"
+                            rows="3"
+                            required
+                            placeholder="Tulis doa terbaik untuk Yoga & Nadia..."
+                            class="w-full rounded-2xl bg-canvas border border-black/5 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-sage resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bento-clickable rounded-full bg-ink hover:bg-black text-white text-xs font-semibold uppercase tracking-wider py-3.5 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Kirim RSVP &amp; Ucapan</span>
+                    </button>
+                </form>
+
+                <!-- Daftar Ucapan -->
+                <div class="md:col-span-7 reveal space-y-3" id="wishes-list"></div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- FOOTER                                                        -->
+        <!-- ============================================================= -->
+        <footer class="relative mt-0 py-0 px-4 pb-0 overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 -z-10">
+                <div class="absolute top-0 left-1/4 w-48 h-48 rounded-full bg-sage/10 blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-48 h-48 rounded-full bg-sage/10 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Main Footer Content -->
+                <div class="bento-card rounded-3xl p-4 sm:p-5 text-center reveal">
+                    <!-- Decorative Line Top -->
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <span class="h-[1px] w-8 bg-sage/40"></span>
+                        <svg class="w-6 h-5 text-sage" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 20 C 20 18, 34 14, 58 12" />
+                            <path d="M22 17 C 18 8, 24 4, 30 10 C 28 14, 25 16, 22 17 Z" />
+                            <path d="M34 14 C 30 22, 36 28, 42 20 C 39 17, 37 15, 34 14 Z" />
+                            <path d="M46 13 C 44 5, 50 3, 54 9 C 51 11, 49 12, 46 13 Z" />
+                        </svg>
+                        <span class="h-[1px] w-8 bg-sage/40"></span>
+                    </div>
+
+                    <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-charcoal/60 mb-2">
+                        Undangan Digital Oleh
+                    </p>
+
+                    <!-- Logo -->
+                    <div class="mb-2 flex justify-center" style="animation: floatSlow 3s ease-in-out infinite;">
+                        <img 
+                            src="images/logo footer.webp" 
+                            alt="Zalsa Invitation Logo" 
+                            class="h-10 sm:h-12 w-auto object-contain hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                            onerror="this.style.display='none'"
+                        >
+                    </div>
+
+                    <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal mb-0.5">
+                        ZALSA INVITATION
+                    </h3>
+                    <p class="text-[10px] sm:text-xs text-charcoal/65 font-medium mb-3">
+                        Undangan Cetak &amp; Digital
+                    </p>
+
+                    <!-- Social Media Buttons -->
+                    <div class="flex items-center justify-center gap-2">
+                        <!-- WhatsApp Button -->
+                        <a
+                            href="https://wa.me/6282144006756"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#20BA5A] active:scale-[0.98] text-white font-semibold text-[11px] px-4 py-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            <span class="hidden sm:inline">WhatsApp</span>
+                        </a>
+
+                        <!-- Instagram Button -->
+                        <a
+                            href="https://instagram.com/zalsa_invitation"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FD1D1D] hover:from-[#7232A8] hover:via-[#C72C5E] hover:to-[#E01A1A] active:scale-[0.98] text-white font-semibold text-[11px] px-4 py-2 shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span class="hidden sm:inline">Instagram</span>
+                        </a>
+                    </div>
+
+                    <!-- Decorative Line Bottom -->
+                    <div class="flex items-center justify-center gap-2 mt-4 mb-2">
+                        <span class="h-[1px] w-12 bg-sage/30"></span>
+                        <i data-lucide="heart" class="w-3 h-3 text-sage"></i>
+                        <span class="h-[1px] w-12 bg-sage/30"></span>
+                    </div>
+
+                    <!-- Copyright -->
+                    <p class="text-[9px] text-charcoal/55">
+                        &copy; <span id="footer-year">2027</span> Zalsa Invitation. Made with love.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- FLOATING BOTTOM NAVIGATION DOCK                                   -->
+    <!-- ================================================================= -->
+    <nav id="bottom-dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden bg-white/90 backdrop-blur-xl bento-card rounded-full p-1.5 flex items-center gap-0.5 sm:gap-1 max-w-[96vw]">
+        <button type="button" id="dock-cover-btn" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors cursor-pointer" aria-label="Sampul">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Sampul</span>
+        </button>
+        <a href="#countdown-section" data-section="countdown-section" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors" aria-label="Waktu">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Waktu</span>
+        </a>
+        <a href="#couple-section" data-section="couple-section" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors" aria-label="Mempelai">
+            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Mempelai</span>
+        </a>
+        <a href="#event-section" data-section="event-section" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors" aria-label="Acara">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Acara</span>
+        </a>
+        <a href="#gallery-section" data-section="gallery-section" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors" aria-label="Galeri">
+            <i data-lucide="images" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Galeri</span>
+        </a>
+        <a href="#rsvp-section" data-section="rsvp-section" class="dock-btn px-2.5 sm:px-3 py-2 rounded-full text-charcoal/70 hover:text-charcoal flex items-center gap-1.5 text-[11px] font-semibold transition-colors" aria-label="RSVP">
+            <i data-lucide="message-square-heart" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">RSVP</span>
+        </a>
+        <div class="w-[1px] h-5 bg-black/10 mx-0.5"></div>
+        <button type="button" id="dock-music-btn" aria-label="Putar atau jeda musik" class="w-8 h-8 rounded-full bg-canvas hover:bg-sage-tint text-charcoal flex items-center justify-center transition-colors cursor-pointer shrink-0">
+            <i id="dock-music-icon" data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+        </button>
+    </nav>
+
+    <!-- ================================================================= -->
+    <!-- LIGHTBOX GALERI                                                   -->
+    <!-- ================================================================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-charcoal/90 backdrop-blur-md p-4">
+        <button id="lb-close" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Tutup lightbox">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <button id="lb-prev" type="button" class="absolute left-3 sm:left-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Foto sebelumnya">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <div class="max-w-lg w-full bg-white rounded-3xl p-2.5 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="w-full max-h-[70vh] rounded-2xl overflow-hidden bg-neutral-200">
+                <img id="lb-img" src="" alt="" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="flex items-center justify-between px-3 pt-3 pb-1.5">
+                <p id="lb-caption" class="text-xs font-semibold text-charcoal"></p>
+                <span id="lb-counter" class="text-[11px] font-medium text-charcoal/55">1 / 10</span>
+            </div>
+        </div>
+        <button id="lb-next" type="button" class="absolute right-3 sm:right-6 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer" aria-label="Foto berikutnya">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>
+        <span id="toast-msg">Berhasil disalin!</span>
+    </div>
+
+    <script>
+        /* Fallback SVG jika foto gagal dimuat */
+        function handleImgFallback(img, label) {
+            if (img.dataset.fallbackDone) return;
+            img.dataset.fallbackDone = '1';
+            const text = encodeURIComponent(label || 'Yoga & Nadia');
+            img.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Crect width='600' height='600' fill='%23E9EEE7'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' fill='%23262624'%3E${text}%3C/text%3E%3C/svg%3E`;
+        }
+
+        (function () {
+            'use strict';
+
+            function initIcons() {
+                try {
+                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                        window.lucide.createIcons();
+                    }
+                } catch (e) {
+                    console.warn('Lucide gagal dimuat:', e);
+                }
+            }
+            initIcons();
+
+            /* 1. Personalisasi Nama Tamu dari Parameter URL (?to=) */
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const toParam = params.get('to');
+                if (toParam && toParam.trim()) {
+                    const cleanName = toParam.trim();
+                    document.getElementById('cover-guest-name').textContent = cleanName;
+                    document.getElementById('rsvp-name').value = cleanName;
+                }
+            } catch (e) {}
+
+            /* 2. Musik Ambient Romantis (Pure Web Audio API) */
+            let audioCtx = null;
+            let musicTimer = null;
+            let isPlaying = false;
+            let chordIndex = 0;
+
+            const chords = [
+                [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                [220.00, 261.63, 329.63, 392.00], // Am7
+                [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                [196.00, 246.94, 293.66, 392.00]  // G6
+            ];
+
+            function playWarmArpeggio(notes) {
+                try {
+                    if (!audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        const filter = audioCtx.createBiquadFilter();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.28);
+                        filter.type = 'lowpass';
+                        filter.frequency.setValueAtTime(950, now);
+                        gain.gain.setValueAtTime(0.0001, now + i * 0.28);
+                        gain.gain.exponentialRampToValueAtTime(0.032, now + i * 0.28 + 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.28 + 2.4);
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.28);
+                        osc.stop(now + i * 0.28 + 2.5);
+                    });
+                } catch (e) {}
+            }
+
+            function syncMusicUI(playing) {
+                document.getElementById('dock-music-icon').setAttribute('data-lucide', playing ? 'pause' : 'play');
+                initIcons();
+            }
+
+            function startMusic() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!audioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    if (!isPlaying) {
+                        isPlaying = true;
+                        playWarmArpeggio(chords[chordIndex % chords.length]);
+                        chordIndex++;
+                        musicTimer = setInterval(() => {
+                            playWarmArpeggio(chords[chordIndex % chords.length]);
+                            chordIndex++;
+                        }, 3000);
+                        syncMusicUI(true);
+                    }
+                } catch (e) {}
+            }
+
+            function stopMusic() {
+                isPlaying = false;
+                if (musicTimer) {
+                    clearInterval(musicTimer);
+                    musicTimer = null;
+                }
+                syncMusicUI(false);
+            }
+
+            document.getElementById('dock-music-btn').addEventListener('click', () => {
+                if (isPlaying) stopMusic();
+                else startMusic();
+            });
+
+            /* 3. Buka & Buka Kembali Cover Screen */
+            const coverScreen = document.getElementById('cover-screen');
+            const bottomDock = document.getElementById('bottom-dock');
+
+            document.getElementById('open-invitation-btn').addEventListener('click', () => {
+                coverScreen.classList.add('is-closed');
+                document.body.classList.remove('overflow-hidden');
+                bottomDock.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                startMusic();
+            });
+
+            document.getElementById('dock-cover-btn').addEventListener('click', () => {
+                coverScreen.classList.remove('is-closed');
+                document.body.classList.add('overflow-hidden');
+                bottomDock.classList.add('hidden');
+            });
+
+            /* 4. Live Countdown (18 Juli 2027 08:00 WIB) */
+            const targetDate = new Date('2027-07-18T08:00:00+07:00').getTime();
+            function updateCountdown() {
+                const diff = targetDate - Date.now();
+                if (diff <= 0) {
+                    ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach(id => {
+                        document.getElementById(id).textContent = '00';
+                    });
+                    return;
+                }
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* 5. Simpan ke Kalender (.ics) */
+            document.getElementById('save-ics-btn').addEventListener('click', () => {
+                const ics = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//ZalsaInvitation//Yoga Nadia Wedding//ID',
+                    'BEGIN:VEVENT',
+                    'DTSTART:20270718T010000Z',
+                    'DTEND:20270718T070000Z',
+                    'SUMMARY:Pernikahan Yoga & Nadia',
+                    'DESCRIPTION:Akad Nikah & Resepsi Pernikahan Yoga Pratama & Nadia Larasati',
+                    'LOCATION:The Glasshouse Pavilion, Jakarta Selatan',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'Pernikahan-Yoga-Nadia.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast('Kalender (.ics) berhasil diunduh!');
+            });
+
+            /* 6. Kisah Cinta Interaktif + Modal */
+            const stories = [
+                {
+                    year: '2021',
+                    title: 'Pertama Bertemu',
+                    bg: 'bg-white',
+                    img: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+                    text: 'Kami pertama kali bertemu di sebuah acara komunitas di Jakarta Selatan. Percakapan sederhana di sore hari berubah menjadi rasa nyaman yang hangat.'
+                },
+                {
+                    year: '2023',
+                    title: 'Menjalin Komitmen',
+                    bg: 'bg-sage-tint',
+                    img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+                    text: 'Setelah dua tahun saling mengenal dan mendukung, kami sepakat berjalan searah sebagai pasangan untuk saling menjaga dalam setiap musim.'
+                },
+                {
+                    year: '2026',
+                    title: 'Lamaran',
+                    bg: 'bg-white',
+                    img: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80',
+                    text: 'Dengan restu dan doa kedua orang tua, Yoga meminang Nadia dalam suasana hangat penuh syukur bersama keluarga besar.'
+                },
+                {
+                    year: '2027',
+                    title: 'Menuju Pelaminan',
+                    bg: 'bg-charcoal text-white',
+                    img: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
+                    text: 'Pada 18 Juli 2027, kami mengucap janji suci untuk memulai babak baru kehidupan rumah tangga yang penuh kasih dan keberkahan.'
+                }
+            ];
+
+            const storyGrid = document.getElementById('story-grid');
+
+            stories.forEach(s => {
+                const isDark = s.bg.includes('bg-charcoal');
+                const card = document.createElement('div');
+                card.className = `reveal bento-card rounded-3xl ${s.bg} p-6 sm:p-8`;
+                card.innerHTML = `
+                    <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] ${isDark ? 'bg-white/10 text-sage' : 'bg-sage-tint text-sage-ink'} px-2.5 py-1 rounded-full mb-3">${s.year}</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl ${isDark ? 'text-white' : 'text-charcoal'} leading-tight mb-3">${s.title}</h3>
+                    <p class="text-sm ${isDark ? 'text-white/80' : 'text-charcoal/70'} leading-relaxed">${s.text}</p>
+                `;
+                storyGrid.appendChild(card);
+            });
+
+
+            /* 7. Galeri 10 Foto + Filter + Lightbox */
+            const photos = [
+                { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Senyum hangat di pagi hari' },
+                { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Cahaya senja yang lembut' },
+                { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Berjalan bersama' },
+                { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Tawa sederhana' },
+                { src: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Genggaman penuh doa' },
+                { src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=85', cat: 'Pre-Wedding', cap: 'Menanti hari bahagia' },
+                { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Detail hari istimewa' },
+                { src: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Suasana taman hijau' },
+                { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=85', cat: 'Detail', cap: 'Meja jamuan hangat' },
+                { src: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=85', cat: 'Candid', cap: 'Sudut favorit kami' }
+            ];
+
+            let currentFilter = 'Semua';
+            let filteredPhotos = [...photos];
+            let lbIdx = 0;
+
+            const galleryGrid = document.getElementById('gallery-grid');
+            const lbModal = document.getElementById('lightbox-modal');
+
+            function renderGallery() {
+                filteredPhotos = currentFilter === 'Semua' ? photos : photos.filter(p => p.cat === currentFilter);
+                galleryGrid.innerHTML = '';
+                filteredPhotos.forEach((p, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isWide = currentFilter === 'Semua' && (idx === 0 || idx === 5);
+                    btn.className = `bento-card bento-clickable rounded-2xl bg-white p-1.5 overflow-hidden cursor-pointer ${isWide ? 'col-span-2 aspect-[16/10]' : 'aspect-square'}`;
+                    btn.innerHTML = `<div class="w-full h-full rounded-xl overflow-hidden bg-neutral-200"><img src="${p.src}" alt="${p.cap}" loading="lazy" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" onerror="handleImgFallback(this, '${p.cat}')"></div>`;
+                    btn.addEventListener('click', () => openLightbox(idx));
+                    galleryGrid.appendChild(btn);
+                });
+            }
+
+            function openLightbox(idx) {
+                lbIdx = idx;
+                const item = filteredPhotos[lbIdx];
+                if (!item) return;
+                document.getElementById('lb-img').src = item.src;
+                document.getElementById('lb-caption').textContent = item.cap;
+                document.getElementById('lb-counter').textContent = `${lbIdx + 1} / ${filteredPhotos.length}`;
+                lbModal.classList.remove('hidden');
+                lbModal.classList.add('flex');
+            }
+
+            function closeLightbox() {
+                lbModal.classList.add('hidden');
+                lbModal.classList.remove('flex');
+            }
+
+            function stepLightbox(dir) {
+                lbIdx = (lbIdx + dir + filteredPhotos.length) % filteredPhotos.length;
+                openLightbox(lbIdx);
+            }
+
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentFilter = btn.dataset.filter;
+                    document.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                        b.className = 'gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-charcoal/70 border border-black/5 hover:text-charcoal transition-all cursor-pointer';
+                    });
+                    btn.className = 'gallery-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all cursor-pointer';
+                    renderGallery();
+                });
+            });
+
+            document.getElementById('lb-close').addEventListener('click', closeLightbox);
+            document.getElementById('lb-prev').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+            document.getElementById('lb-next').addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+            lbModal.addEventListener('click', closeLightbox);
+
+            document.addEventListener('keydown', (e) => {
+                if (!lbModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowLeft') stepLightbox(-1);
+                    if (e.key === 'ArrowRight') stepLightbox(1);
+                }
+            });
+
+            renderGallery();
+
+            /* 8. Toast & Copy Clipboard */
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-msg').textContent = msg;
+                toast.style.opacity = '1';
+                toast.style.transform = 'translate(-50%, 6px)';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translate(-50%, 0)';
+                }, 2400);
+            }
+
+            window.copyText = function (text, label) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label} berhasil disalin!`);
+                } catch (e) {
+                    showToast(`Gagal menyalin ${label}.`);
+                }
+                document.body.removeChild(ta);
+            };
+
+            /* 9. RSVP & Buku Tamu (localStorage) + Confetti */
+            const STORAGE_KEY = 'bento_rsvp_yoga_nadia_v2';
+            const seedWishes = [
+                { name: 'Rina & Farhan', status: 'Hadir', count: '2', message: 'Selamat menempuh hidup baru Yoga & Nadia! Semoga selalu sakinah, mawaddah, warahmah.', time: '2 jam lalu' },
+                { name: 'Bagas Aditya', status: 'Hadir', count: '1', message: 'Lancar sampai hari H ya kalian berdua. InsyaAllah hadir di Glasshouse Pavilion.', time: '5 jam lalu' },
+                { name: 'Citra Dewi', status: 'Tidak Hadir', count: '0', message: 'Mohon maaf belum bisa hadir langsung. Doa terbaik selalu untuk Yoga & Nadia!', time: 'Kemarin' }
+            ];
+
+            let selectedStatus = 'Hadir';
+            const guestCountWrap = document.getElementById('guest-count-wrap');
+
+            document.querySelectorAll('.att-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    selectedStatus = pill.dataset.status;
+                    document.querySelectorAll('.att-pill').forEach(p => {
+                        p.className = 'att-pill py-2.5 rounded-full text-xs font-semibold bg-canvas text-charcoal/70 hover:text-charcoal transition-all cursor-pointer';
+                    });
+                    pill.className = 'att-pill py-2.5 rounded-full text-xs font-semibold bg-charcoal text-white transition-all cursor-pointer';
+                    guestCountWrap.classList.toggle('hidden', selectedStatus !== 'Hadir');
+                });
+            });
+
+            function getWishes() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length) return parsed;
+                    }
+                } catch (e) {}
+                return seedWishes;
+            }
+
+            function escapeHtml(s) {
+                return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            function renderWishes() {
+                const list = getWishes();
+                const container = document.getElementById('wishes-list');
+                container.innerHTML = '';
+
+                let hadir = 0;
+                let tidak = 0;
+                list.forEach(w => {
+                    if (w.status === 'Hadir') hadir++;
+                    else tidak++;
+
+                    const badge = w.status === 'Hadir'
+                        ? 'bg-sage-tint text-sage-ink'
+                        : 'bg-canvas text-charcoal/65';
+
+                    const card = document.createElement('div');
+                    card.className = 'bento-card rounded-3xl bg-white p-5';
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <div>
+                                <h4 class="font-bold text-sm text-charcoal">${escapeHtml(w.name)}</h4>
+                                <p class="text-[10.5px] text-charcoal/45">${escapeHtml(w.time || 'Baru saja')}</p>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${badge} shrink-0">
+                                ${escapeHtml(w.status)}${w.status === 'Hadir' ? ` (${escapeHtml(w.count)})` : ''}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed mt-1">${escapeHtml(w.message)}</p>
+                    `;
+                    container.appendChild(card);
+                });
+
+                document.getElementById('stat-hadir').textContent = hadir;
+                document.getElementById('stat-tidak').textContent = tidak;
+                document.getElementById('stat-total').textContent = list.length;
+            }
+
+            function triggerConfetti() {
+                const canvas = document.getElementById('confetti-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                const colors = ['#9FB09A', '#262624', '#D8C3AE', '#E9EEE7'];
+                const particles = Array.from({ length: 55 }, () => ({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.55,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: -(Math.random() * 10 + 4),
+                    size: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rot: Math.random() * 360
+                }));
+
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    let alive = false;
+                    particles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.28;
+                        p.alpha -= 0.016;
+                        p.rot += 4;
+                        if (p.alpha > 0) {
+                            alive = true;
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha;
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.rot * Math.PI / 180);
+                            ctx.fillStyle = p.color;
+                            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                            ctx.restore();
+                        }
+                    });
+                    if (alive) requestAnimationFrame(draw);
+                    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+                requestAnimationFrame(draw);
+            }
+
+            document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('rsvp-name').value.trim();
+                const count = document.getElementById('rsvp-count').value;
+                const message = document.getElementById('rsvp-message').value.trim();
+                if (!name || !message) return;
+
+                const wishes = getWishes();
+                wishes.unshift({
+                    name,
+                    status: selectedStatus,
+                    count: selectedStatus === 'Hadir' ? count : '0',
+                    message,
+                    time: 'Baru saja'
+                });
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+                } catch (err) {}
+
+                document.getElementById('rsvp-message').value = '';
+                renderWishes();
+                showToast('Terima kasih! RSVP & ucapan Anda telah tersimpan.');
+                if (selectedStatus === 'Hadir') triggerConfetti();
+            });
+
+            renderWishes();
+            initIcons();
+
+            /* 10. Scroll Reveal & Active Bottom Dock */
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const revObs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                    });
+                }, { threshold: 0.08 });
+                revealEls.forEach(el => revObs.observe(el));
+
+                const dockLinks = document.querySelectorAll('.dock-btn[data-section]');
+                const secObs = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.id;
+                            dockLinks.forEach(link => link.classList.toggle('active', link.dataset.section === id));
+                        }
+                    });
+                }, { rootMargin: '-35% 0px -45% 0px' });
+                document.querySelectorAll('section[id]').forEach(sec => secObs.observe(sec));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
+
+            /* 11. Auto-update tahun copyright dari tanggal acara */
+            const eventYear = new Date('2027-07-18T08:00:00+07:00').getFullYear();
+            const footerYearEl = document.getElementById('footer-year');
+            if (footerYearEl) footerYearEl.textContent = eventYear;
+        })();
+    </script>
+</body>
+</html>
